@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://malavika-build-notes.statelytoast16.chatgpt.site/sitemap.xml

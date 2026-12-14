@@ -1,0 +1,51 @@
+/* Each page gets its own accent and background; content stays high contrast. */
+body[data-theme]{
+ --paper:var(--page-bg);--line:var(--page-line);--teal:var(--page-accent);
+ background:var(--page-bg);accent-color:var(--page-accent)
+}
+[data-theme=forest]{--page-bg:#f1f8f4;--page-line:#c8dfd4;--page-accent:#00604e;--page-deep:#034736;--wash:#d6f2e4;--wash-two:#abddc5;--glow:#69c69c;--hue:0deg;--travel:18px;--scene:4.1s}
+[data-theme=indigo]{--page-bg:#f2f4fb;--page-line:#ccd4ee;--page-accent:#354391;--page-deep:#292e67;--wash:#e0e7ff;--wash-two:#c4cbf2;--glow:#8498e6;--hue:72deg;--travel:-24px;--scene:3.6s}
+[data-theme=ocean]{--page-bg:#f0f7fb;--page-line:#ccdfec;--page-accent:#085783;--page-deep:#153b61;--wash:#dcf0fc;--wash-two:#b8dcec;--glow:#70b8dd;--hue:48deg;--travel:22px;--scene:4s}
+[data-theme=orchid]{--page-bg:#fcf3f8;--page-line:#e8cde0;--page-accent:#833266;--page-deep:#60284f;--wash:#f7dfed;--wash-two:#edc6df;--glow:#d698c3;--hue:157deg;--travel:26px;--scene:4.4s}
+[data-theme=coral]{--page-bg:#fcf3ef;--page-line:#efcec4;--page-accent:#963b2d;--page-deep:#6e2c24;--wash:#fee4d9;--wash-two:#f6cab9;--glow:#f4aa98;--hue:222deg;--travel:-27px;--scene:3.9s}
+[data-theme=amber]{--page-bg:#fbf6ec;--page-line:#e7d4ad;--page-accent:#7d4b11;--page-deep:#5b3714;--wash:#faebc9;--wash-two:#f3d799;--glow:#e4b252;--hue:251deg;--travel:31px;--scene:4.3s}
+[data-theme=violet]{--page-bg:#f6f2fc;--page-line:#ddd1ef;--page-accent:#624094;--page-deep:#462a76;--wash:#ede2fd;--wash-two:#d7c5f1;--glow:#b799df;--hue:113deg;--travel:-19px;--scene:3.8s}
+body[data-theme] .top{background:color-mix(in srgb,var(--page-bg),white 34%);border-top:4px solid var(--page-accent)}
+body[data-theme] .mono{background:var(--page-deep)}
+body[data-theme] .pill{background:var(--page-accent)}
+body[data-theme] .pill:hover{background:var(--page-deep)}
+body[data-theme] .hero-stage{background:var(--wash)}
+body[data-theme] .hero-mesh{background:
+ radial-gradient(ellipse at 88% 14%,var(--wash-two),transparent 63%),
+ linear-gradient(110deg,var(--page-bg) 4%,var(--wash) 65%,var(--wash-two))}
+body[data-theme] .hero-mesh::before{background-image:linear-gradient(color-mix(in srgb,var(--page-accent),transparent 76%) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--page-accent),transparent 76%) 1px,transparent 1px)}
+body[data-theme] .hero-mesh::after{filter:hue-rotate(var(--hue));opacity:.76}
+body[data-theme] .hero-mesh i{background:radial-gradient(circle,var(--glow),transparent 69%);animation-duration:var(--scene)}
+body[data-theme] .hero-mesh i:nth-child(2){background:radial-gradient(circle,var(--wash-two),transparent 70%)}
+body[data-theme] .hero-mesh i:nth-child(3){background:radial-gradient(circle,var(--glow),transparent 72%)}
+body[data-theme] .hero-mesh i::after{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid color-mix(in srgb,var(--page-accent),transparent 77%);transform:translateX(var(--travel))}
+body[data-theme] .hero .eye,body[data-theme] .article-head .eye{display:inline-block;border-left:3px solid var(--page-accent);padding-left:.7rem}
+body[data-theme] .hero h1,body[data-theme] .article-head h1{animation:theme-in 480ms cubic-bezier(.2,.65,.35,1) both}
+@keyframes theme-in{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+body[data-theme] .news-filter a[aria-current]{background:var(--page-accent);border-color:var(--page-accent);color:white}
+body[data-theme] .news-filter a:not([aria-current]){color:var(--page-accent);border-color:var(--page-line)}
+body[data-theme] .metric,body[data-theme] .country-summary,body[data-theme] .exam-grid article{background:color-mix(in srgb,var(--wash),white 42%);border-color:var(--page-line)}
+body[data-theme] .desk-panel,body[data-theme] .edu-panel{border-color:var(--page-line)}
+.article-head{position:relative;border:1px solid var(--page-line);border-radius:1.2rem;background:linear-gradient(120deg,var(--page-bg),var(--wash) 64%,var(--wash-two));padding:clamp(1rem,4.3vw,2.5rem);overflow:hidden}
+.article-head::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 24px,#08578312 25px 26px);mask-image:linear-gradient(90deg,transparent 53%,#000);animation:article-lines 3.9s ease-out both}
+.article-head>*{position:relative}
+@keyframes article-lines{from{transform:translateX(-5%);opacity:.25}to{transform:translateX(1%);opacity:1}}
+.page-wait[hidden]{display:none!important}
+.page-wait{--loader-accent:var(--page-deep);position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1rem;background:color-mix(in srgb,var(--wash),white 25%);color:var(--loader-accent);isolation:isolate}
+.page-wait::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 63% 38%,var(--wash-two),transparent 55%),repeating-linear-gradient(90deg,transparent 0 36px,#124d4613 37px 38px)}
+.wait-panel{text-align:center;display:grid;justify-items:center;min-width:min(100%, 265px);padding:1.35rem;border:1px solid var(--page-line);border-radius:1rem;background:#ffffffeb;box-shadow:0 14px 46px #132d4320}
+.wait-emblem{display:grid;place-items:center;width:88px;height:88px;position:relative}
+.wait-emblem::before{content:"";position:absolute;inset:0;border:2px dashed currentColor;border-radius:50%;opacity:.68;animation:wait-orbit 1.35s linear infinite}
+.wait-brand{font:700 1.43rem/1.2 Georgia,serif;margin-top:.65rem}
+.wait-panel p{font-size:.95rem;margin:.5rem 0 .85rem}
+.wait-track{width:100%;height:5px;border-radius:1rem;background:var(--page-line);overflow:hidden}
+.wait-track span{display:block;width:47%;height:100%;border-radius:inherit;background:var(--page-accent);animation:wait-trace .85s ease-in-out infinite alternate}
+@keyframes wait-orbit{to{transform:rotate(360deg)}}
+@keyframes wait-trace{from{transform:translateX(-12%)}to{transform:translateX(125%)}}
+@media(max-width:700px){body[data-theme] .hero-mesh::after{opacity:.42}}
+@media(prefers-reduced-motion:reduce){body[data-theme] .hero .eye,body[data-theme] .hero h1,body[data-theme] .article-head h1,body[data-theme] .hero-mesh i,.article-head::before,.wait-emblem::before,.wait-track span{animation:none!important}}
